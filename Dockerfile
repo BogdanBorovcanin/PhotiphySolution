@@ -5,7 +5,9 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copy project files first to leverage Docker layer caching on restore.
-COPY Photiphy.slnx ./
+# Directory.Build.props must come along: it supplies TargetFramework and the
+# shared build settings the projects rely on.
+COPY Photiphy.slnx Directory.Build.props ./
 COPY src/Photiphy.Domain/Photiphy.Domain.csproj src/Photiphy.Domain/
 COPY src/Photiphy.Application/Photiphy.Application.csproj src/Photiphy.Application/
 COPY src/Photiphy.Infrastructure/Photiphy.Infrastructure.csproj src/Photiphy.Infrastructure/

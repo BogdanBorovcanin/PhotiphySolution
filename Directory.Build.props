@@ -1,0 +1,36 @@
+<Project>
+
+  <!--
+    Shared build settings for every project in the solution. Keeping them here
+    means new projects inherit the same rules instead of drifting.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Null safety: nullable reference types on, and its warnings are errors
+         (see TreatWarningsAsErrors below), so a possible null dereference or an
+         unassigned non-nullable member fails the build rather than shipping. -->
+    <Nullable>enable</Nullable>
+
+    <!-- Any compiler or analyzer warning fails the build. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningLevel>9999</WarningLevel>
+
+    <!-- NuGet vulnerability advisories stay warnings on purpose: a new CVE
+         published upstream would otherwise break the build with no code change
+         on our side. They are still reported, and CI can escalate them. -->
+    <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+
+    <!-- SDK analyzers (CAxxxx) at the latest ruleset. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+
+    <!-- Generated assembly metadata is not useful for these projects. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>
