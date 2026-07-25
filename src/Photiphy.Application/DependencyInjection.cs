@@ -30,7 +30,9 @@ public static class DependencyInjection
             services.AddScoped(registration.Service, registration.Implementation);
         }
 
-        // Pipeline behaviors run in registration order; validation runs first.
+        // Pipeline behaviors run in registration order: authorize before
+        // validating, so an unauthorised caller learns nothing about the input.
+        services.AddScoped(typeof(IPipelineBehavior<,>), typeof(AuthorizationBehavior<,>));
         services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
         services.AddValidatorsFromAssembly(assembly);
 

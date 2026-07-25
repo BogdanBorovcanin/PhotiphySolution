@@ -90,6 +90,8 @@ services:
       Keycloak__MetadataAddress: "http://keycloak:8080/realms/photiphy/.well-known/openid-configuration"
       # Object storage is reached over the Docker network.
       Storage__ServiceUrl: "http://seaweedfs:8333"
+      # Admin API calls go direct to the container, not the browser-facing URL.
+      KeycloakAdmin__BaseUrl: "http://keycloak:8080"
     ports:
       - "8080:8080"
 

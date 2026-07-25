@@ -18,6 +18,18 @@
   },
   "clients": [
     {
+      "clientId": "photiphy-admin",
+      "name": "Photiphy API service account",
+      "description": "Confidential client the API uses to read users via the admin REST API.",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "photiphy-admin-secret",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
       "clientId": "photiphy-api",
       "name": "Photiphy API",
       "enabled": true,
@@ -45,6 +57,14 @@
     }
   ],
   "users": [
+    {
+      "username": "service-account-photiphy-admin",
+      "enabled": true,
+      "serviceAccountClientId": "photiphy-admin",
+      "clientRoles": {
+        "realm-management": ["view-users", "query-users", "query-groups"]
+      }
+    },
     {
       "username": "bogdan",
       "enabled": true,
