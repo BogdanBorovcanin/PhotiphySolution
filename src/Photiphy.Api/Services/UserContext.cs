@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Photiphy.Application.Common.Exceptions;
 using Photiphy.Application.Common.Interfaces;
+using Photiphy.Domain.Identity;
 
 namespace Photiphy.Api.Services;
 
@@ -25,10 +26,16 @@ internal sealed class UserContext(IHttpContextAccessor httpContextAccessor) : IU
     public string? Email =>
         Principal?.FindFirstValue(ClaimTypes.Email) ?? Principal?.FindFirstValue("email");
 
-    public IReadOnlyCollection<string> Roles =>
-        Principal?.FindAll(ClaimTypes.Role).Select(claim => claim.Value).Distinct().ToArray() ?? [];
+    // KeycloakRolesClaimsTransformation has already flattened realm_access.roles
+    // into ClaimTypes.Role by the time this runs.
+    public IReadOnlyCollection<Role> Roles =>
+        Principal?.FindAll(ClaimTypes.Role)
+            .Select(claim => Role.FromName(claim.Value))
+            .OfType<Role>()
+            .Distinct()
+            .ToArray() ?? [];
 
-    public bool IsInRole(string role) => Principal?.IsInRole(role) ?? false;
+    public bool IsInRole(Role role) => Principal?.IsInRole(role.Name) ?? false;
 
     public Guid GetRequiredUserId() =>
         UserId ?? throw new UnauthorizedException();

@@ -1,3 +1,5 @@
+using Photiphy.Domain.Identity;
+
 namespace Photiphy.Application.Common.Interfaces;
 
 /// <summary>
@@ -15,9 +17,13 @@ public interface IUserContext
 
     bool IsAuthenticated { get; }
 
-    IReadOnlyCollection<string> Roles { get; }
+    /// <summary>
+    /// Roles from the token that the application recognises. Claim values with
+    /// no matching <see cref="Role"/> are ignored.
+    /// </summary>
+    IReadOnlyCollection<Role> Roles { get; }
 
-    bool IsInRole(string role);
+    bool IsInRole(Role role);
 
     /// <summary>
     /// The authenticated user's id, or throws when the request is anonymous.

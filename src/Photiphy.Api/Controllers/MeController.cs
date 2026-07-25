@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Photiphy.Application.Common.Interfaces;
+using Photiphy.Domain.Identity;
 
 namespace Photiphy.Api.Controllers;
 
@@ -20,6 +21,7 @@ public sealed class MeController(IUserContext userContext) : ControllerBase
         userContext.UserName,
         userContext.Email,
         userContext.IsAuthenticated,
-        userContext.Roles,
+        Roles = userContext.Roles.Select(role => role.Name),
+        IsAdmin = userContext.IsInRole(Role.Admin),
     });
 }
