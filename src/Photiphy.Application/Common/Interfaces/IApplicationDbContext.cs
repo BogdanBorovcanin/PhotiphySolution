@@ -11,5 +11,7 @@ public interface IApplicationDbContext
 {
     DbSet<User> Users { get; }
 
+    DbSet<Photo> Photos { get; }
+
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }

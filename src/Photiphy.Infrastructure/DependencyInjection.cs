@@ -1,8 +1,11 @@
+using Amazon.Runtime;
+using Amazon.S3;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Photiphy.Application.Common.Interfaces;
 using Photiphy.Infrastructure.Persistence;
+using Photiphy.Infrastructure.Storage;
 
 namespace Photiphy.Infrastructure;
 
@@ -21,6 +24,35 @@ public static class DependencyInjection
 
         services.AddScoped<IApplicationDbContext>(provider =>
             provider.GetRequiredService<ApplicationDbContext>());
+
+        services.AddObjectStorage(configuration);
+
+        return services;
+    }
+
+    private static IServiceCollection AddObjectStorage(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        var section = configuration.GetSection(S3StorageOptions.SectionName);
+        services.Configure<S3StorageOptions>(section);
+
+        var options = section.Get<S3StorageOptions>()
+            ?? throw new InvalidOperationException(
+                $"Configuration section '{S3StorageOptions.SectionName}' is missing.");
+
+        services.AddSingleton<IAmazonS3>(_ => new AmazonS3Client(
+            new BasicAWSCredentials(options.AccessKey, options.SecretKey),
+            new AmazonS3Config
+            {
+                ServiceURL = options.ServiceUrl,
+                AuthenticationRegion = options.Region,
+                // SeaweedFS exposes buckets as paths, not as virtual hosts.
+                ForcePathStyle = true,
+            }));
+
+        services.AddScoped<IFileStorage, S3FileStorage>();
+        services.AddHostedService<S3BucketInitializer>();
 
         return services;
     }

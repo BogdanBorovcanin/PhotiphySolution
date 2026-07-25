@@ -88,6 +88,8 @@ services:
       # Issuer stays the browser-facing URL; metadata is fetched over the Docker network.
       Keycloak__Authority: "http://localhost:8081/realms/photiphy"
       Keycloak__MetadataAddress: "http://keycloak:8080/realms/photiphy/.well-known/openid-configuration"
+      # Object storage is reached over the Docker network.
+      Storage__ServiceUrl: "http://seaweedfs:8333"
     ports:
       - "8080:8080"
 
