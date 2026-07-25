@@ -3,8 +3,10 @@ using Amazon.S3;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Photiphy.Application.Common.Interfaces;
 using Photiphy.Infrastructure.Persistence;
+using Photiphy.Infrastructure.Persistence.Interceptors;
 using Photiphy.Infrastructure.Storage;
 
 namespace Photiphy.Infrastructure;
@@ -19,8 +21,13 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException(
                 "Connection string 'Default' was not found.");
 
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseNpgsql(connectionString));
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddScoped<AuditableEntityInterceptor>();
+
+        services.AddDbContext<ApplicationDbContext>((provider, options) =>
+            options
+                .UseNpgsql(connectionString)
+                .AddInterceptors(provider.GetRequiredService<AuditableEntityInterceptor>()));
 
         services.AddScoped<IApplicationDbContext>(provider =>
             provider.GetRequiredService<ApplicationDbContext>());

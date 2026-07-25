@@ -13,5 +13,13 @@ public interface IApplicationDbContext
 
     DbSet<Photo> Photos { get; }
 
+    DbSet<Studio> Studios { get; }
+
+    DbSet<Employee> Employees { get; }
+
+    DbSet<Album> Albums { get; }
+
+    DbSet<Media> Media { get; }
+
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 }
