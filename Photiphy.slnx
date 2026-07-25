@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Photiphy.Api/Photiphy.Api.csproj" />
+    <Project Path="src/Photiphy.Application/Photiphy.Application.csproj" />
+    <Project Path="src/Photiphy.Domain/Photiphy.Domain.csproj" />
+    <Project Path="src/Photiphy.Infrastructure/Photiphy.Infrastructure.csproj" />
+  </Folder>
+</Solution>
