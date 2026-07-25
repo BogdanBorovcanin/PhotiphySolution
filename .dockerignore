@@ -1,0 +1,21 @@
+## Build output
+**/bin/
+**/obj/
+
+## IDE / user
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+
+## Git / CI
+.git/
+.gitignore
+
+## Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+## OS
+**/.DS_Store
