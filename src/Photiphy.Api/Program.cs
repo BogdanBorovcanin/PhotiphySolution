@@ -1,6 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using Photiphy.Api.Authentication;
 using Photiphy.Api.Middleware;
+using Photiphy.Api.Services;
 using Photiphy.Application;
+using Photiphy.Application.Common.Interfaces;
 using Photiphy.Infrastructure;
 using Photiphy.Infrastructure.Persistence;
 
@@ -12,6 +15,11 @@ builder.Services.AddProblemDetails();
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddKeycloakAuthentication(builder.Configuration);
+
+// Backs IUserContext with the current request's ClaimsPrincipal.
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IUserContext, UserContext>();
 
 var app = builder.Build();
 
@@ -30,6 +38,7 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 

@@ -48,6 +48,8 @@ public sealed class ExceptionHandlingMiddleware(
         var (statusCode, title) = exception switch
         {
             ValidationException => (StatusCodes.Status400BadRequest, "One or more validation errors occurred."),
+            UnauthorizedException => (StatusCodes.Status401Unauthorized, "Authentication is required."),
+            ForbiddenAccessException => (StatusCodes.Status403Forbidden, "You do not have permission to perform this action."),
             NotFoundException => (StatusCodes.Status404NotFound, "The requested resource was not found."),
             ConflictException => (StatusCodes.Status409Conflict, "The request conflicts with the current state."),
             PhotiphyException => (StatusCodes.Status400BadRequest, "The request could not be processed."),

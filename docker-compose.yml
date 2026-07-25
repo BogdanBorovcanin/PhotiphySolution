@@ -16,6 +16,31 @@ services:
       timeout: 5s
       retries: 5
 
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    container_name: photiphy-keycloak
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      # Browser-facing URL; this is what ends up in the token's "iss" claim.
+      KC_HOSTNAME: http://localhost:8081
+      KC_HTTP_ENABLED: "true"
+      # Lets backchannel URLs (jwks_uri, token endpoint) follow the request host,
+      # so the API can resolve them via http://keycloak:8080 inside the network
+      # while tokens keep the localhost issuer.
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+    volumes:
+      - ./keycloak/realm-export.json:/opt/keycloak/data/import/realm-export.json:ro
+    ports:
+      - "8081:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
   api:
     build:
       context: .
@@ -24,10 +49,15 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      keycloak:
+        condition: service_healthy
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       # Overrides ConnectionStrings:Default from appsettings.json.
       ConnectionStrings__Default: "Host=postgres;Port=5432;Database=photiphy;Username=photiphy;Password=photiphy"
+      # Issuer stays the browser-facing URL; metadata is fetched over the Docker network.
+      Keycloak__Authority: "http://localhost:8081/realms/photiphy"
+      Keycloak__MetadataAddress: "http://keycloak:8080/realms/photiphy/.well-known/openid-configuration"
     ports:
       - "8080:8080"
 

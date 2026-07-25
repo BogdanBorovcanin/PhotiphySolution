@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Photiphy.Application.Common.Messaging;
 using Photiphy.Application.Features.UserManagement.CreateUser;
@@ -8,6 +9,7 @@ namespace Photiphy.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public sealed class UsersController(ISender sender) : ControllerBase
 {
     [HttpGet]

@@ -1,0 +1,65 @@
+{
+  "realm": "photiphy",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "accessTokenLifespan": 1800,
+  "roles": {
+    "realm": [
+      {
+        "name": "photiphy-user",
+        "description": "Standard Photiphy user"
+      },
+      {
+        "name": "photiphy-admin",
+        "description": "Photiphy administrator"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "photiphy-api",
+      "name": "Photiphy API",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["*"],
+      "webOrigins": ["*"],
+      "fullScopeAllowed": true,
+      "protocolMappers": [
+        {
+          "name": "photiphy-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "photiphy-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "bogdan",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "bogdan@example.com",
+      "firstName": "Bogdan",
+      "lastName": "Borovcanin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["photiphy-user", "photiphy-admin"]
+    }
+  ]
+}
