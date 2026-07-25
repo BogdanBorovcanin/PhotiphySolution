@@ -1,0 +1,20 @@
+{
+  "identities": [
+    {
+      "name": "photiphy",
+      "credentials": [
+        {
+          "accessKey": "photiphy",
+          "secretKey": "photiphy-secret"
+        }
+      ],
+      "actions": [
+        "Read",
+        "Write",
+        "List",
+        "Tagging",
+        "Admin"
+      ]
+    }
+  ]
+}
