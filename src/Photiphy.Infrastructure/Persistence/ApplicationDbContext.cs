@@ -7,10 +7,6 @@ namespace Photiphy.Infrastructure.Persistence;
 public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
     : DbContext(options), IApplicationDbContext
 {
-    public DbSet<User> Users => Set<User>();
-
-    public DbSet<Photo> Photos => Set<Photo>();
-
     public DbSet<Studio> Studios => Set<Studio>();
 
     public DbSet<Employee> Employees => Set<Employee>();

@@ -9,10 +9,6 @@ namespace Photiphy.Application.Common.Interfaces;
 /// </summary>
 public interface IApplicationDbContext
 {
-    DbSet<User> Users { get; }
-
-    DbSet<Photo> Photos { get; }
-
     DbSet<Studio> Studios { get; }
 
     DbSet<Employee> Employees { get; }
