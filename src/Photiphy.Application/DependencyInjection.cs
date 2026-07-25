@@ -1,4 +1,6 @@
+using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
+using Photiphy.Application.Common.Behaviors;
 using Photiphy.Application.Common.Messaging;
 
 namespace Photiphy.Application;
@@ -6,8 +8,9 @@ namespace Photiphy.Application;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registers the mediator and auto-discovers every <see cref="IRequestHandler{TRequest,TResponse}"/>
-    /// implementation in this assembly.
+    /// Registers the mediator, its pipeline behaviors, and auto-discovers every
+    /// <see cref="IRequestHandler{TRequest,TResponse}"/> and FluentValidation
+    /// validator in this assembly.
     /// </summary>
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
@@ -26,6 +29,10 @@ public static class DependencyInjection
         {
             services.AddScoped(registration.Service, registration.Implementation);
         }
+
+        // Pipeline behaviors run in registration order; validation runs first.
+        services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+        services.AddValidatorsFromAssembly(assembly);
 
         return services;
     }

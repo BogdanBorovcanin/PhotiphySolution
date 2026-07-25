@@ -32,7 +32,14 @@ public sealed class ExceptionHandlingMiddleware(
             var problemDetails = BuildProblemDetails(context, exception);
 
             context.Response.StatusCode = problemDetails.Status!.Value;
-            await context.Response.WriteAsJsonAsync(problemDetails);
+
+            // Serialize by runtime type so ValidationProblemDetails.Errors is not
+            // dropped, and use the RFC 7807 media type.
+            await context.Response.WriteAsJsonAsync(
+                problemDetails,
+                problemDetails.GetType(),
+                options: null,
+                contentType: "application/problem+json");
         }
     }
 
