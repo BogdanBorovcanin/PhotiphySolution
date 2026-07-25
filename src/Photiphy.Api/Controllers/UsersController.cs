@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Photiphy.Application.Common.Messaging;
+using Photiphy.Application.Features.UserManagement.GetUserById;
 using Photiphy.Application.Features.UserManagement.ListUsers;
 
 namespace Photiphy.Api.Controllers;
@@ -13,5 +14,12 @@ public sealed class UsersController(ISender sender) : ControllerBase
     {
         var users = await sender.Send(new ListUsersQuery(), cancellationToken);
         return Ok(users);
+    }
+
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<UserDto>> GetById(Guid id, CancellationToken cancellationToken)
+    {
+        var user = await sender.Send(new GetUserByIdQuery(id), cancellationToken);
+        return Ok(user);
     }
 }
